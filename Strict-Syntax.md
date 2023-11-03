@@ -22,7 +22,7 @@ What happens in the above is that `CLASPATH` is misspelled, so instead of *redef
 
 What the the `#set` and `#var` directives do is they create a clear conceptual definition between *declaring* a variable and *setting* its value. Admittedly, this is more typical of *real* programming languages, but I think it has value in this kind of templating language. 
 
-The same problem exists in FreeMarker templates. Suppose you have an existing variable called `name` but you write: 
+After all, the same problem exists in FreeMarker templates. Suppose you have an existing variable called `name` but you write: 
 
     [#assign Name = client.name]
 
@@ -53,7 +53,7 @@ can be written more tersely (and this is surely how most people would write it!)
 
      #var name = client.name
 
-So, in fact, using the newer `#var/#set` is not more verbose than the older `#global/#local`. (Quite the contrary, since `#var` and `#set` are shorter than `#assign` or `#local`! And, of course, in conjunction with the bracket-free syntax this tends to make templates in the newer style significantly shorter.)
+So, in fact, using the newer `#var/#set` is not more verbose than the older `#global/#local`. (Quite the contrary, since `#var` and `#set` are shorter than `#assign` or `#local`! And, of course, in conjunction with the [[newer bracket-free syntax|Terse-Syntax]] this tends to make templates in the newer style significantly shorter.)
 
 When you *declare* a variable, it is taken to exist in the block where it is defined. So, if you have:
 
