@@ -36,7 +36,7 @@ can be written:
 
     #var x = 1, y =2
 
-(Note the use of the newer `#var` syntax in the above. That is described [[here|Strict-Syntax]].)
+(Note the use of the newer `#var` syntax in the above. That is described [[here|Strict-Vars]].)
 
 Note also that the above can be written the above on multiple lines, i.e.
 
