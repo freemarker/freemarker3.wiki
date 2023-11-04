@@ -2,7 +2,7 @@
 
 In older versions of FreeMarker, the way you set a variable in the template was with the `#assign` directive. You could also set a local variable in a macro using `#local`. Those directives still work *if* you have explicitly turned off *strict syntax*. Specifically, you do that for a single template by putting:
 
-     #ftl strict_syntax="false"
+     #ftl strict_vars="false"
 
 at the top. This can also be one globally from Java code via:
 

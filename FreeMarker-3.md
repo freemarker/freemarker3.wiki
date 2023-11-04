@@ -4,11 +4,11 @@ By and large, existing templates should work more or less unchanged, except for 
 
 First of all, and MOST IMPORTANTLY, by default, templates now use the newer *strict syntax*. As a consequence, existing templates simply will not work unless you put the line:
 
-     [#ftl strict_syntax="false"]
+     [#ftl strict_vars="false"]
 
 at the top of them. Though, you can also now write this more tersely as:
 
-     #ftl strict_syntax="false"
+     #ftl strict_vars="false"
 
 An alternative, though, is to turn off the strict syntax globally from your Java code, via:
 
