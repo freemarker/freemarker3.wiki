@@ -1,6 +1,6 @@
 # Strict Variable Definition in FreeMarker 3
 
-In older versions of FreeMarker, the way you set a variable in the template was with the `#assign` directive. You could also set a local variable in a macro using `#local`. Those directives still work *if* you have explicitly turned off *strict syntax*. Specifically, you do that for a single template by putting:
+In older versions of FreeMarker, the way you set a variable in the template was with the `#assign` directive. You could also set a local variable in a macro using `#local`. Those directives still work *if* you have explicitly turned off *strict variable definition*. Specifically, you do that for a single template by putting:
 
      #ftl strict_vars="false"
 
@@ -16,11 +16,11 @@ Has it ever occurred to you how fragile shell (or .bat) scripts tend to be? For 
 
     CLASPATH=~/myjavalibs:$CLASSPATH
 
-What happens in the above is that `CLASPATH` is misspelled, so instead of *redefining* the existing `CLASSPATH` variable, prepending `~/myjavalibs` to it, this line *declares* a new variable called `CLASPATH` and the existing `CLASSPATH` variable is unchanged. Then, of course, the script doesn't work as intended, but it can be not terribly obvious why.
+What happens in the above is that `CLASPATH` is misspelled, so instead of *redefining* the existing `CLASSPATH` variable, prepending `~/myjavalibs` to it, this line in effect *declares* a new variable called `CLASPATH` and the existing `CLASSPATH` variable remains unchanged. Then, of course, the script doesn't work as intended, but it can be not terribly obvious why.
 
 ## How it works
 
-What the the `#set` and `#var` directives do is they create a clear conceptual definition between *declaring* a variable and *setting* its value. Admittedly, this is more typical of *real* programming languages, but I think it has value in this kind of templating language. 
+What the the `#set` and `#var` directives do is they create a clear conceptual distinction between *declaring* a variable and *setting* its value. Admittedly, this is more typical of *real* programming languages, but I think it has value in this kind of templating language. 
 
 After all, the same problem exists in FreeMarker templates. Suppose you have an existing variable called `name` but you write: 
 
@@ -65,6 +65,18 @@ When you *declare* a variable, it is taken to exist in the block where it is def
 
    ${something}
 
-In the above, the final `${something}` will be an error since the `something` variable only exists in the block in which it is defined. So the above will blow up except on the off chance that this *scope* (the one that contains the if block) contains a `something` variable. So the bottom line is that you typically define a variable as locally as possible, so there is much less unintentional clobbering of existing variables via name clashes. Well... more like in a real programming language!
+In the above, the final `${something}` will be an error since the `something` variable only exists in the block in which it is defined. So the above will blow up except on the off chance that this *scope* (the one that contains the if block) contains a `something` variable. Another way of expressing the concept is that if you want the `something` variable to be visible, it needs to be defined outside the if block, as in:
+
+   #var something
+   ...
+   #if someCondition
+     #set something = foo.bar
+     ...
+     ${something}
+   /#if
+
+   ${something}
+
+Regardless, the bottom line is that you typically define a variable as locally as possible, so there is much less unintentional clobbering of existing variables via name clashes. Well... more like in a real programming language!
 
 I initially considered making `strict_vars` false by default, to ease people's transition, but I decided finally, that I prefer to maximally encourage people to use the newer syntax. Not only is it less typing, but it should lead to more robust results!

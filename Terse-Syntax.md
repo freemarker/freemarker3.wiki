@@ -43,7 +43,7 @@ Note also that the above can be written the above on multiple lines, i.e.
     #var x = 1,
          y = 2
 
-This is because certain delimiter tokens (the comma among them) suppress the interpretation of the following newline as closing the directive. So, one aspect of this is that the above does *not* work without the comma. Specifically, if you write:
+This is because certain delimiter tokens (the comma among them) suppress the interpretation of the following newline as closing the directive. (Another way of looking at this is that, since the directive is obviously incomplete, we will continue parsing it into the next line.) Now, one aspect of this is that the above does *not* work without the comma. Specifically, if you write:
 
     #var x = 1
          y = 2
@@ -67,5 +67,15 @@ or:
       int y = 2;
 
 I learned a few months ago that the first, shorter form is considered bad style by some style checkers (that presumably enforce whatever style guidelines.)
+
+## Single Line Comments
+
+Comments can now be written in single-line style. Basically, `#--` is taken to start a comment, which terminates with a newline character. This is completely analogous to the way `//` starts a comment in Java/C#/C++. Such a comment does not have to begin a line, as with the terse directives described above. So you can write:
+
+      Just some text blah blah #-- Just some comment
+
+Or:
+
+      #set foo = bar.baz #-- This line is very important!
 
 
