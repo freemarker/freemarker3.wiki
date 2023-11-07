@@ -4,6 +4,8 @@ For relatively simple usage, FreeMarker 3 is not very different from older versi
 
 But, in any case, a key difference between this version of FreeMarker and earlier versions is that this version is massively refactored to minimize *object wrapping* (and *unwrapping* of course.) By and large, when you expose objects to the template layer in FreeMarker 3, they are exposed directly as *POJO*s (**P**lain **O**ld **J**ava **O**bjects.)
 
+Generally speaking, FreeMarker 3 moves towards just using core Java API's. We assume that we can treat something as a sequence (i.e. *iterate* over its items) if it implements the `java.lang.Iterable` interface. We can use something as a map (or hash) if it is an instance of `java.util.Map` or you can access its items by indexed offset if it is an instance of `java.util.List`.
+
 For example, if you use a list literal in FreeMarker 3, like this:
 
      #set myList = [1, 2, 3, "Joe", true]
@@ -38,5 +40,5 @@ Note that one rather annoying limitation of older versions of FreeMarker were in
 
     foo[bar]
 
-works even if `bar` is not a string type.
+works as one ould expect even if `bar` is not a string type.
 
