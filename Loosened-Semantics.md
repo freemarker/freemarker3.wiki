@@ -1,4 +1,4 @@
-In FreeMarker 3, in its default mode of [[strict variable definition|Strict-Vars]] the semantics were tightened up significantly. However, on other fronts, things were actually loosened up somewhat.
+In FreeMarker 3, in what is now the default mode of [[strict variable definition|Strict-Vars]] the semantics were tightened up significantly. However, on other fronts, things were actually loosened up somewhat.
 
 Basically I (revusky) finally decided that most any object would be treated as a string in the appropriate context -- simply by calling the `Object.toString()` method on it. In certain cases, such as numbers and dates, when we have locale-specific information, of course, that is used, but we will just fall back to an object's `toString()` method to display it.
 
