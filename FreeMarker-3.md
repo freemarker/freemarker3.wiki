@@ -10,11 +10,11 @@ By and large, existing templates should work more or less unchanged, except for 
 
 First of all, and MOST IMPORTANTLY, by default, templates now use the newer [[strict variable definition syntax|Strict-Vars]]. As a consequence, existing templates simply will not work unless you put the line:
 
-     [#ftl strict_vars="false"]
+     [#ftl legacy_syntax=true]
 
 at the top of them. Though, you can also now write this more tersely as:
 
-     #ftl strict_vars="false"
+     #ftl legacy_syntax
 
 An alternative, though, is to turn off the strict vars globally from your Java code, via:
 

@@ -1,6 +1,6 @@
 For relatively simple usage, FreeMarker 3 is not very different from older versions of FreeMarker. If your usage pattern is that you *expose* a tree of maps, lists, and scalars (scalars being strings, numbers, booleans, or dates) to your template without doing anything very fancy, then you might not even notice any difference at all!
 
-(Note, however, that you will surely be confused if you don't understand the new [[strict variable definition syntax|Strict-Vars]]. But if you set `strict_vars="false"` at the top of your templates, then you don't even need to deal with that.)
+(Note, however, that you will surely be confused if you don't understand the new [[strict variable definition syntax|Strict-Vars]]. But if you set `legacy_syntax=true` at the top of your templates, then you don't even need to deal with that.)
 
 But, in any case, a key difference between this version of FreeMarker and earlier versions is that this version is massively refactored to minimize *object wrapping* (and *unwrapping* of course.) By and large, when you expose objects to the template layer in FreeMarker 3, they are exposed directly as *POJO*s (**P**lain **O**ld **J**ava **O**bjects.)
 
@@ -40,5 +40,5 @@ Note that one rather annoying limitation of older versions of FreeMarker were in
 
     foo[bar]
 
-works as one ould expect even if `bar` is not a string type.
+works as one would expect even if `bar` is not a string type.
 

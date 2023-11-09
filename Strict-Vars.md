@@ -2,9 +2,9 @@
 
 In older versions of FreeMarker, the way you set a variable in the template was with the `#assign` directive. You could also set a local variable in a macro using `#local`. Those directives still work *if* you have explicitly turned off *strict variable definition*. Specifically, you do that for a single template by putting:
 
-     #ftl strict_vars="false"
+     #ftl legacy_syntax
 
-at the top. This can also be one globally from Java code via:
+at the top. This can also be done globally from Java code via:
 
       Configuration.getDefaultConfiguration().setStrictVariableDefinition(false);
 
@@ -79,4 +79,4 @@ In the above, the final `${something}` will be an error since the `something` va
 
 Regardless, the bottom line is that you typically define a variable as locally as possible, so there is much less unintentional clobbering of existing variables via name clashes. Well... more like in a real programming language!
 
-I initially considered making `strict_vars` false by default, to ease people's transition, but I decided finally, that I prefer to maximally encourage people to use the newer syntax. Not only is it less typing, but it should lead to more robust results!
+I initially considered making `legacy_syntax` true by default, to ease people's transition, but I decided finally, that I prefer to maximally encourage people to use the newer syntax. Not only is it less typing, but it should lead to more robust results!
