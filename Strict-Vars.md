@@ -6,7 +6,7 @@ In older versions of FreeMarker, the way you set a variable in the template was 
 
 at the top. This can also be done globally from Java code via:
 
-      Configuration.getDefaultConfiguration().setStrictVariableDefinition(false);
+      Configuration.getDefaultConfiguration().setLegacySyntax(true);
 
 Without that, you need to use the newer `#var` and `#set` directives, which I shall describe now.
 

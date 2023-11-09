@@ -18,7 +18,7 @@ at the top of them. Though, you can also now write this more tersely as:
 
 An alternative, though, is to turn off the strict vars globally from your Java code, via:
 
-     Configuration.getDefaultConfiguration().setStrictVariableDefinition(false);
+     Configuration.getDefaultConfiguration().setLegacySyntax(true);
 
 Another thing to be aware of is that this preview FreeMarker version is somewhat stripped down. For example, older versions of FreeMarker had support for using FreeMarker in conjunction with some alternative JVM based languages, specifically Jython (Python on Java), Rhino (Javascript on Java), and JRuby (Ruby on Java). There is little sign that any of that was being used. So I decided that it was not a good tradeoff to carry that stuff forward when doing all this massive refactoring work. All classes relating to JSP and the servlet API were stripped out. This version of FreeMarker is much more like a pure template engine.
 
