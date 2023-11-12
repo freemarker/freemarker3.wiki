@@ -38,7 +38,7 @@ can be written:
 
 (Note the use of the newer `#var` syntax in the above. That is described [[here|Strict-Vars]].)
 
-Note also that the above can be written the above on multiple lines, i.e.
+Note also that the above can be written on multiple lines, i.e.
 
     #var x = 1,
          y = 2
@@ -63,6 +63,7 @@ And you can still write that. Of course, in Java, you can write:
       int x = 1, y = 2;
 
 or:
+
       int x = 1;
       int y = 2;
 
