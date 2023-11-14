@@ -57,13 +57,13 @@ So, in fact, using the newer `#var/#set` is not more verbose than the older `#gl
 
 When you *declare* a variable, it is taken to exist in the block where it is defined. So, if you have:
 
-   #if someCondition
-     #var something = foo.bar
-     ...
-     ${something}
-   /#if
+    #if someCondition
+      #var something = foo.bar
+      ...
+      ${something}
+    /#if
 
-   ${something}
+    ${something}
 
 In the above, the final `${something}` will be an error since the `something` variable only exists in the block in which it is defined. So the above will blow up except on the off chance that this *scope* (the one that contains the if block) contains a `something` variable. Another way of expressing the concept is that if you want the `something` variable to be visible, it needs to be defined outside the if block, as in:
 
