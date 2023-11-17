@@ -18,9 +18,17 @@ Note that the existing syntax still works, and in fact, is necessary if the dire
 
 In FreeMarker 3, the directives #assign/#local/#global are superseded by #set/#var. In fact, the deprecated style of defining variables only works if you have set `legacy_syntax` to true for your template. See [here|Strict-Vars] for the nitty gritty details.
 
+## More Liberal Assignment Instruction
+
+In FreeMarker 3, you can write: `#set foo.bar = baz` as a shorthand for the Java code `foo.put("bar", baz);`
+
+You can also write: `#set foo[i] = bar` which maps onto: `foo.set(i,bar);`
+
+See [[here|More-Liberal-Assignment-Instruction]] for more information.
+
 ## The new :: operator for calling Java methods
 
-In FreeMarker 3, you call Java methods using `::` instead of `.`. This addresses a chronic confusion in the template language, which is that `foo.bar` potentially maps onto foo.get("bar") or refers to the method `bar()` that exists in the underlying Java class. FreeMarker 3 gets rid of this basic ambiguity by requiring you to use the new `::` operator when this is a Java method call. For more details see [[here|Double-Colon-Operator]].
+In FreeMarker 3, you call Java methods using `::` instead of `.`. This addresses a chronic confusion in the template language, which is that `foo.bar` potentially maps onto foo.get("bar") or refers to the method `bar()` that exists (possibly) in the underlying Java class. FreeMarker 3 gets rid of this basic ambiguity by requiring you to use the new `::` operator when this is a Java method call. For more details see [[here|Double-Colon-Operator]].
 
 ## Ternary Operator
 
