@@ -16,7 +16,7 @@ Note that the existing syntax still works, and in fact, is necessary if the dire
 
 ## Newer #set/#var for declaration/setting of variables
 
-In FreeMarker 3, the directives #assign/#local/#global are superseded by #set/#var. In fact, the deprecated style of defining variables only works if you have set `legacy_syntax` to true for your template. See [here|Strict-Vars] for the nitty gritty details.
+In FreeMarker 3, the directives #assign/#local/#global are superseded by #set/#var. In fact, the deprecated style of defining variables only works if you have set `legacy_syntax` to true for your template. See [[here|Strict-Vars]] for the nitty gritty details.
 
 ## More Liberal Assignment Instruction
 
