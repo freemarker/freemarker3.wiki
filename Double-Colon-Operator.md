@@ -1,4 +1,4 @@
-The double colon operator `::` was introuced to address a longstanding glitch in the FreeMarker Template Language (FTL). 
+The double colon operator `::` was intrdouced to address a longstanding glitch in the FreeMarker Template Language (FTL). 
 
 ## The Basic Motivation
 
@@ -12,7 +12,7 @@ So a call to `macroLookupTable.get(...)` could refer to the `get()` method in th
 
      macroLookupTable.get("foo")
 
-should that translate to a lookup in the underlying java `HashMap` using the `get()` method or should it result in a call to `SomeMacro("foo")`. Probably the intention is the latter, but there is a real ambiguity there which, at the very least, is kind of annoying conceptually.
+should that translate to a lookup in the underlying java `HashMap` using the `get()` method or should it result in a call to `SomeMacro("foo")`? Probably the intention is the latter, but there is a real ambiguity there which, at the very least, is kind of annoying conceptually.
 
 Finally, FreeMarker 3 addresses this by requiring you to use `::` when calling Java methods from the template layer. Thus, something like:
 
