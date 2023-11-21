@@ -67,15 +67,15 @@ When you *declare* a variable, it is taken to exist in the block where it is def
 
 In the above, the final `${something}` will be an error since the `something` variable only exists in the block in which it is defined. So the above will blow up except on the off chance that this *scope* (the one that contains the if block) contains a `something` variable. Another way of expressing the concept is that if you want the `something` variable to be visible, it needs to be defined outside the if block, as in:
 
-   #var something
-   ...
-   #if someCondition
-     #set something = foo.bar
-     ...
-     ${something}
-   /#if
+    #var something
+    ...
+    #if someCondition
+      #set something = foo.bar
+      ...
+      ${something}
+    /#if
 
-   ${something}
+    ${something}
 
 Regardless, the bottom line is that you typically define a variable as locally as possible, so there is much less unintentional clobbering of existing variables via name clashes. Well... more like in a real programming language!
 
