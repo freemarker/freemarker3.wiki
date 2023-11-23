@@ -2,9 +2,9 @@ The double colon operator `::` was intrdouced to address a longstanding glitch i
 
 ## The Basic Motivation
 
-When you write `foo.bar` and `foo` is a map of some sort, usually this maps onto the Java code `foo.get("bar")`. If `foo` is a regular POJO (plain old Java object) `foo.bar` could be taken to mean `foo.getBar()`. However, also `foo.bar` could refer to the `foo()` method (assuming it exists, of course) in the Java class.
+When you write `foo.bar` and `foo` is a map of some sort, usually this maps onto the Java code `foo.get("bar")`. If `foo` is a regular POJO (plain old Java object) `foo.bar` could be taken to mean `foo.getBar()`. However, also `foo.bar` could refer to the `bar()` method (assuming it exists, of course) in the Java class.
 
-Now, one thing to note about this is that this is an ambiguity that does not exist in the Java language itself. A reference to a Java method, like `foo.bar()` and a field `foo.bar` is disambiguated by the presence (or not) of the parentheses. And this is actually resolved at compile-time. FreeMarker does not work like that. For one thing, there is no "compile-time"! Consider:
+Now, one thing to note about this is that this is an ambiguity that does not exist in the Java language itself. A reference to a Java method, like `foo.bar()` and a field `foo.bar` is disambiguated by the presence (or not) of the parentheses. And this is actually resolved at compile-time. FreeMarker does not work like that. For one thing, because there is no "compile-time"! Consider:
 
     #var macroLookupTable = {"get" : SomeMacro, "set" : AnotherMacro ...}
 
