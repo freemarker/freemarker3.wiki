@@ -96,7 +96,7 @@ The current FreeMarker 3 preview now "knows" about records (introduced as a prev
 
          record MyRecord(String name, int age) {}
 
-         dataModel.put("rec", new MyRecord("Joe Blow", 33);
+         dataModel.put("rec", new MyRecord("Joe Blow", 33));
 
 In the template, you can simply write: 
 
