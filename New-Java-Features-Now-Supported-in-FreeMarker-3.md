@@ -52,7 +52,7 @@ That's not even valid syntax! But in FreeMarker (3), it is! Though you can also 
 
       ${foo::vendAFunc()::apply("foo")}
 
-*But really, why would you?* The point is that `vendAFunc()` is returning a lambda here and in FreeMarker, we can just call it directly with `(...)` without using the `apply` functional interface name, and thus, the funky (from a Java perspective anyway) with the adjacent parentheses pairs.
+*But really, why would you?* The point is that `vendAFunc()` is returning a lambda here and in FreeMarker, we can just call it directly with `(...)` without using the `apply` functional interface name, and thus, the funky syntax (from a Java perspective anyway) with the adjacent parentheses pairs.
 
 Now, suppose you expose one of these functional objects to the template like so:
 
@@ -90,7 +90,7 @@ would output the same thing, namely:
 
 The point here is that in the lookup table, the lambda that comes from the Java layer and the FTL macro basically can be treated the same, you can put them in a function lookup table and they are referenced and used indistinctly. Well, maybe all this has a downside, as it empowers people to do *excessively clever* things. Well, regardless, these lambdas and functional interfaces have existed in Java for some time, so finally, it makes sense for an updated version of FreeMarker to *know* about them, no?
 
-# Records
+## Records
 
 The current FreeMarker 3 preview now "knows" about records (introduced as a preview in JDK 14 and as a stable feature in JDK 16) so you can expose a record to a FreeMarker template and it works with the natural syntax.
 
