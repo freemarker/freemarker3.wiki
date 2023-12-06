@@ -2,7 +2,7 @@
 
 Here is the new terse syntax in a nutshell:
 
-*As long as a built-in directive (such as `#if`, or `#list` etc.) starts on its own line, there is no need for the pointy (or square bracket delimiters).*
+*As long as a built-in directive (such as `#if`, or `#list` etc.) starts on its own line, there is no need for the pointy (or square) bracket delimiters.*
 
 The newer syntax is entirely optional, but we strongly suspect that most people will prefer it.
 
@@ -78,5 +78,31 @@ Comments can now be written in single-line style. Basically, `#--` is taken to s
 Or:
 
       #set foo = bar.baz #-- This line is very important!
+
+## Terse un-escaping
+
+In FreeMarker 3, when you want to output some variable or expression *as-is* there is the terse syntax of:
+
+     $\{x}
+
+This means that if auto-escaping is in effect, such that, for example, `${x}` really means `${x?html}`, the escaping is suppressed. Well, the simplest example is that if we had `#escape x as x?html` in place, then:
+
+     ${">"}
+
+would output:
+
+     &gt;
+
+but
+
+     $\{">"}
+
+would output:
+
+     >
+
+This terse unescaping simply removes all levels of escape, so that if there are two (or more) levels of escaping in place, they are all disregarded for this interpolation. 
+
+
 
 
