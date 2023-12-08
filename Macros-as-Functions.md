@@ -22,3 +22,9 @@ rather than:
 
     [#assign intermediateVar][@hello someName/][/#assign]
     ${someMethod(intermediateVar)}
+
+By the way, note that it is likely preferable to write:
+
+    $\{someMethod(hello(someName))}
+
+because generally speaking, there is the problem of double-escaping. In principle, whatever interpolations contained in the `hello` macro were already escaped (if necessary) and we do not want to double-escape.
