@@ -14,6 +14,14 @@ can now be written as:
 
 Note that the existing syntax still works, and in fact, is necessary if the directive is *not* at the beginning of a line. See [[here|Strict-Syntax]] for more nitty-gritty details.
 
+### Terse unescaped interpolations
+
+An *interpolation* can be written with an extra `\` character to indicate that no *escaping* applies to it. Thus,
+
+    $\{">"}
+
+will *always* output `>`, while `${">"}`, if html escaping is in effect, would actually output `&gt;`.
+
 ## Newer #set/#var for declaration/setting of variables
 
 In FreeMarker 3, the directives #assign/#local/#global are superseded by #set/#var. In fact, the deprecated style of defining variables only works if you have set `legacy_syntax` to true for your template. See [[here|Strict-Vars]] for the nitty gritty details.
