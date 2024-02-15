@@ -1,4 +1,4 @@
-The double colon operator `::` was intrdouced to address a longstanding glitch in the FreeMarker Template Language (FTL). 
+The double colon operator `::` was introduced to address a longstanding glitch in the FreeMarker Template Language (FTL). 
 
 ## The Basic Motivation
 
@@ -22,7 +22,7 @@ must now be written:
 
        myString::toUpperCase()
 
-Well, except there is an exception this, which the more astute reader will likely have anticipated. If you set `#ftl legacy_syntax` at the top of your template, you can still write it the older way with the `.`. 
+Well, except there is an exception to this, which the more astute reader will likely have anticipated. If you set `#ftl legacy_syntax` at the top of your template, you can still write it the older way with the `.`. 
 
 Nonetheless, I (revusky) had some hesitancy about the above-described change, but finally I reasoned that there was actually some advantage in making it totally clear visually in the template which method calls were direct calls into the Java layer, as opposed to calls to functions/macros defined in the FTL layer. Typically, when reading code, it is very nice to be able to find where something is defined without too much fuss, so having it be extra clear that you are calling a Java method could definitely have some advantages.
 
