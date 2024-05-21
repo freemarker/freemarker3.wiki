@@ -26,12 +26,21 @@ can now be written (if you want) as:
 
 There is really quite little to understand about this... Well, when it comes to syntax, there are almost always a few little corners, so, for example:
 
+*Note that as of 2024-15-05, one can terminate an `#if` block with `#endif` or a `#switch` block with `endswitch` etc. Thus, the code above could be written as:*
+
+    #if foo = bar
+       Foo is bar.
+    #else
+       Foo is not bar.
+    #endif
+
+
 ## A bit of detail about when directives end
 
 Again, note that this syntax only works when the directive is the first thing on a line (excluding whitespace). In that case, you enter a mode in which the next end-of-line is taken to be a closing delimiter. As a result, 
 
     [#var x = 1, y = 2]
-
+ 
 can be written:     
 
     #var x = 1, y =2
@@ -102,7 +111,5 @@ would output:
      >
 
 This terse unescaping simply removes all levels of escape, so that if there are two (or more) levels of escaping in place, they are all disregarded for this interpolation. 
-
-
 
 

@@ -43,7 +43,7 @@ Of course, the above construct was really only necessary because it was not poss
 
     [#assign lib.foo = "bar"]
 
-So, it is perfectly maintainable that the `#set var in lib` notation is now superfluous and thus should be deprecated. Well, for now, I have decided to leave it there. Surely this is used extensively in exising code with macro libraries, and quite possibly, some people could consider it clearer to read. So, the bottom line is that you can still write:
+So, it is perfectly maintainable that the `#set var in lib` notation is now superfluous and thus should be deprecated. Well, for now, I have decided to leave it there. Surely this is used extensively in existing code with macro libraries, and quite possibly, some people could consider it clearer to read. So, the bottom line is that you can still write:
 
     #set foo = "bar" in mylib
 
