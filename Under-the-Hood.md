@@ -14,7 +14,7 @@ then the `myList` variable is simply an instance of `java.util.ArrayList`. In ge
 
      #list myList as item
         ${item}
-     /#list
+     #endlist
 
 ## Calling Java Methods     
 
@@ -48,7 +48,7 @@ though, actually, the latter one can now be written:
 
 (See [[here|More-Liberal-Assignment-Instruction]] for more detail.)
 
-Note that we use the `::` operator to indicate quite specifically that we are invoking a Java method. Thus, if we have a map, `foo.bar` translates into `foo.get("bar")`. If we actually do want to invoke a Java method called `bar`, we use the `::` syntax as in: `foo::bar(...)`. The new `::` operator, though it does add extra syntax, does finally get rid of this annoying ambiguity between getting *subvariables* as opposed to actual methods. There is greater clarity.
+Note that we use the `::` operator to indicate quite specifically that we are invoking a Java method. Thus, if we have a map, `foo.bar` translates into `foo.get("bar")`. If we actually do want to invoke a Java method called `bar`, we use the `::` syntax as in: `foo::bar(...)`. The new `::` operator, though it adds extra syntax, does finally get rid of this annoying ambiguity between getting *subvariables* as opposed to actual methods. There is greater clarity.
 
 Note that one rather annoying limitation of older versions of FreeMarker was in dealing with maps with non-string keys. Now the syntax:
 

@@ -22,7 +22,7 @@ can now be written (if you want) as:
        Foo is bar.
     #else
        Foo is not bar.
-    /#if
+    #endif
 
 There is really quite little to understand about this... Well, when it comes to syntax, there are almost always a few little corners, so, for example:
 
@@ -33,6 +33,8 @@ There is really quite little to understand about this... Well, when it comes to 
     #else
        Foo is not bar.
     #endif
+
+*Note that as of 2024-15-06, one can (optionally) write `#elif` instead of `#elseif`.    
 
 
 ## A bit of detail about when directives end
