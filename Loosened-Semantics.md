@@ -16,7 +16,7 @@ Now, an empty list, in the above context is just taken to be the same as `false`
         something here
     #else
         something else
-    /#if
+    #endif
 
 So, if `myList` is an empty list or a java null, we take it to be the same as `false`. On a strictly logical level, this is somewhat incorrect, and I agonized over this, but finally, I just had the sense that notational convenience has a lot going for it, so allowing people to write this in the more terse manner above finally, on balance, was a good option.
 
