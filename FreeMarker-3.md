@@ -4,11 +4,13 @@ The long-awaited FreeMarker 3 is in a preview phase. You can build it as follows
      cd freemarker3
      ant
 
-Or if you want, here is a [pre-built jarfile](https://parsers.org/download/freemarker.jar).
+Or if you want, here is a [pre-built jarfile](https://parsers.org/download/freemarker3.jar).
 
 By and large, existing templates should work more or less unchanged, except for a few caveats.
 
-First of all, and MOST IMPORTANTLY, by default, templates now use the newer [[strict variable definition syntax|Strict-Vars]]. As a consequence, existing templates simply will not work unless you put the line:
+Do note that, as of the latest version, late June 2024, all of the `freemarker.*` package structure was moved to `freemarker3.*`. This is because I anticipated that some people would want to be able to have "Apache FreeMarker" and FreeMarker 3 running in the same container, so the package change name seemed necessary.
+
+In terms of less superficial changes, note that, by default, templates now use the newer [[strict variable definition syntax|Strict-Vars]]. As a consequence, existing templates simply will not work unless you put the line:
 
      [#ftl legacy_syntax=true]
 
