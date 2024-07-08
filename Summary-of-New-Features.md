@@ -10,7 +10,7 @@ can now be written as:
 
     #if condition
        ....
-    /#if
+    #endif
 
 Note that the existing syntax still works, and in fact, is necessary if the directive is *not* at the beginning of a line. See [[here|Strict-Syntax]] for more nitty-gritty details.
 
@@ -84,7 +84,7 @@ when the method returns a value but you simply want to ignore it so you assign i
 
 Now, in both cases, you can simply write:
 
-    [#exec foo::someMethod()]
+    #exec foo::someMethod()
 
 and regardless of whether the method actually returns something or not, the return value (or lack thereof) is simply ignored. Also, this way, it is clearer that we are calling the method purely for its side effects and not using the return value to set any variable or output anything.
 
