@@ -12,7 +12,7 @@ can now be written as:
        ....
     #endif
 
-Note that the existing syntax still works, and in fact, is necessary if the directive is *not* at the beginning of a line. See [[here|Strict-Syntax]] for more nitty-gritty details.
+Note that the existing syntax still works, and in fact, is necessary if the directive is *not* at the beginning of a line. See [[here|Terse-Syntax]] for more nitty-gritty details.
 
 ### Terse unescaped interpolations
 
